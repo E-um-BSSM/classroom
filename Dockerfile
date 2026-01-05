@@ -1,23 +1,19 @@
 # Build Stage
-FROM openjdk:17-jdk-slim as build
+FROM eclipse-temurin:21-jdk-jammy as build
 
 WORKDIR /workspace/app
 
-COPY gradlew .
-COPY gradle gradle
-COPY build.gradle .
-COPY settings.gradle .
-
-# Copy source code for all modules
-COPY common /workspace/app/common
-COPY services/classroom /workspace/app/services/classroom
+COPY common-build/ .
+COPY . ./services/classroom
 
 RUN chmod +x ./gradlew
 RUN ./gradlew :services:classroom:build -x test
 
+RUN mv /workspace/app/services/classroom/build/libs/classroom.jar /workspace/app/services/classroom/build/libs/app.jar
+
 # Package Stage
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:21-jdk-jammy
 WORKDIR /app
-COPY --from=build /workspace/app/services/classroom/build/libs/*.jar app.jar
+COPY --from=build /workspace/app/services/classroom/build/libs/app.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","app.jar"]
