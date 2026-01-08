@@ -8,6 +8,8 @@ import eum.classroom.domain.repository.AssignmentRepository;
 import eum.classroom.global.constclass.AssignmentStatus;
 import eum.classroom.global.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,10 +43,9 @@ public class AssignmentService {
     }
 
     @Transactional(readOnly = true)
-    public List<AssignmentSearchResponse> list(Long classId) {
-        return assignmentRepository.findByClassId(classId).stream()
-                .map(this::toSearchResponse)
-                .collect(Collectors.toList());
+    public Page<AssignmentSearchResponse> list(Long classId,  Pageable pageable) {
+        return assignmentRepository.findByClassId(classId, pageable)
+                .map(this::toSearchResponse);
     }
 
     @Transactional

@@ -19,6 +19,8 @@ import eum.classroom.domain.service.ScheduleService;
 import eum.classroom.domain.service.SubmissionService;
 import eum.classroom.global.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -127,8 +129,8 @@ public class ClassController {
     }
 
     @GetMapping("/{classId}/assignments")
-    public ResponseEntity<ApiResponse<List<AssignmentSearchResponse>>> listAssignments(@PathVariable("classId") Long classId) {
-        return ResponseEntity.ok(ApiResponse.ok(assignmentService.list(classId)));
+    public ResponseEntity<ApiResponse<Page<AssignmentSearchResponse>>> listAssignments(@PathVariable("classId") Long classId, Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(assignmentService.list(classId, pageable)));
     }
 
     @PostMapping("/{classId}/assignments")
@@ -152,9 +154,9 @@ public class ClassController {
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
-    @GetMapping("/assignments/{assignmentId}/submissions/")
-    public ResponseEntity<ApiResponse<List<SubmissionResponse>>> assignmentSubmissions(@PathVariable("assignmentId") Long assignmentId) {
-        return ResponseEntity.ok(ApiResponse.ok(submissionService.listByAssignment(assignmentId)));
+    @GetMapping("/assignments/{assignmentId}/submissions")
+    public ResponseEntity<ApiResponse<Page<SubmissionResponse>>> assignmentSubmissions(@PathVariable("assignmentId") Long assignmentId, Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(submissionService.listByAssignment(assignmentId, pageable)));
     }
 
     @PostMapping("/submissions")
@@ -178,8 +180,8 @@ public class ClassController {
     }
 
     @GetMapping("/{classId}/schedules")
-    public ResponseEntity<ApiResponse<List<ClassScheduleResponse>>> schedules(@PathVariable("classId") Long classId) {
-        return ResponseEntity.ok(ApiResponse.ok(scheduleService.list(classId)));
+    public ResponseEntity<ApiResponse<Page<ClassScheduleResponse>>> schedules(@PathVariable("classId") Long classId,  Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(scheduleService.list(classId, pageable)));
     }
 
     @PostMapping("/{classId}/schedules")
