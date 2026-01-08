@@ -44,8 +44,8 @@ public class ClassController {
     }
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<List<ClassResponse>>> searchClasses(@RequestBody ClassSearchRequest request) {
-        return ResponseEntity.ok(ApiResponse.ok(classService.search(request)));
+    public ResponseEntity<ApiResponse<Page<ClassResponse>>> searchClasses(@RequestBody ClassSearchRequest request, Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(classService.search(request, pageable)));
     }
 
     @GetMapping("/search/{classId}")

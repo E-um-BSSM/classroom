@@ -14,6 +14,8 @@ import eum.classroom.global.constclass.ClassRole;
 import eum.classroom.global.exception.BadRequestException;
 import eum.classroom.global.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,12 +48,11 @@ public class ClassService {
     }
 
     @Transactional(readOnly = true)
-    public List<ClassResponse> search(ClassSearchRequest request) {
+    public Page<ClassResponse> search(ClassSearchRequest request, Pageable pageable) {
         // 간단히 전체 목록 반환. 추후 조건 필터 추가.
-        return classRoomRepository.findAll().stream()
+        return classRoomRepository.findAll(pageable)
                 .map(cr -> toResponse(cr, classTagRepository.findByClassId(cr.getId())
-                        .stream().map(ClassTag::getContent).toList()))
-                .collect(Collectors.toList());
+                        .stream().map(ClassTag::getContent).toList()));
     }
 
     @Transactional(readOnly = true)
