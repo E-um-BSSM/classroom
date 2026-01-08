@@ -1,8 +1,10 @@
 package eum.classroom.domain.repository;
 
 import eum.classroom.domain.entity.Schedule;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
-    java.util.List<Schedule> findByClassId(Long classId);
+    Page<Schedule> findByClassId(Long classId, Pageable pageable);
 }

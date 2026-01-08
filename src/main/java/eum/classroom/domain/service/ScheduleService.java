@@ -6,6 +6,8 @@ import eum.classroom.domain.entity.Schedule;
 import eum.classroom.domain.repository.ScheduleRepository;
 import eum.classroom.global.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,10 +21,9 @@ public class ScheduleService {
     private final ScheduleRepository scheduleRepository;
 
     @Transactional(readOnly = true)
-    public List<ClassScheduleResponse> list(Long classId) {
-        return scheduleRepository.findByClassId(classId).stream()
-                .map(this::toResponse)
-                .collect(Collectors.toList());
+    public Page<ClassScheduleResponse> list(Long classId, Pageable pageable) {
+        return scheduleRepository.findByClassId(classId, pageable)
+                .map(this::toResponse);
     }
 
     @Transactional
