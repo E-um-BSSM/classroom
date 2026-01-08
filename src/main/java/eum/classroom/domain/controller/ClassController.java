@@ -1,22 +1,14 @@
 package eum.classroom.domain.controller;
 
-import eum.classroom.domain.dto.request.AssignmentRequest;
 import eum.classroom.domain.dto.request.ClassRequest;
 import eum.classroom.domain.dto.request.ClassScheduleRequest;
 import eum.classroom.domain.dto.request.ClassSearchRequest;
-import eum.classroom.domain.dto.request.SubmissionFeedbackRequest;
-import eum.classroom.domain.dto.request.SubmissionRequest;
-import eum.classroom.domain.dto.response.AssignmentResponse;
-import eum.classroom.domain.dto.response.AssignmentSearchResponse;
 import eum.classroom.domain.dto.response.ClassResponse;
 import eum.classroom.domain.dto.response.ClassScheduleResponse;
 import eum.classroom.domain.dto.response.MemberAcceptResponse;
-import eum.classroom.domain.dto.response.SubmissionResponse;
-import eum.classroom.domain.service.AssignmentService;
 import eum.classroom.domain.service.ClassService;
 import eum.classroom.domain.service.MemberService;
 import eum.classroom.domain.service.ScheduleService;
-import eum.classroom.domain.service.SubmissionService;
 import eum.classroom.global.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -42,9 +34,7 @@ import java.util.List;
 public class ClassController {
 
     private final ClassService classService;
-    private final AssignmentService assignmentService;
     private final MemberService memberService;
-    private final SubmissionService submissionService;
     private final ScheduleService scheduleService;
 
     @PostMapping("/create")
@@ -112,7 +102,7 @@ public class ClassController {
         return ResponseEntity.ok(ApiResponse.ok(memberService.accept(classId, userId, auth.getName())));
     }
 
-    @DeleteMapping("/{classId}/disagre")
+    @DeleteMapping("/{classId}/disagree")
     public ResponseEntity<ApiResponse<Void>> disagreeMember(Authentication auth,
                                                             @PathVariable("classId") Long classId,
                                                             @RequestParam("userId") String userId) {
@@ -125,57 +115,6 @@ public class ClassController {
                                                         @PathVariable("classId") Long classId,
                                                         @RequestParam("userId") String userId) {
         memberService.kick(classId, userId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @GetMapping("/{classId}/assignments")
-    public ResponseEntity<ApiResponse<Page<AssignmentSearchResponse>>> listAssignments(@PathVariable("classId") Long classId, Pageable pageable) {
-        return ResponseEntity.ok(ApiResponse.ok(assignmentService.list(classId, pageable)));
-    }
-
-    @PostMapping("/{classId}/assignments")
-    public ResponseEntity<ApiResponse<AssignmentResponse>> createAssignment(Authentication auth,
-                                                                            @PathVariable("classId") Long classId,
-                                                                            @RequestBody AssignmentRequest request) {
-        return ResponseEntity.ok(ApiResponse.ok(assignmentService.create(classId, request, auth.getName())));
-    }
-
-    @PatchMapping("/assignments/{assignmentId}")
-    public ResponseEntity<ApiResponse<AssignmentResponse>> updateAssignment(Authentication auth,
-                                                                            @PathVariable("assignmentId") Long assignmentId,
-                                                                            @RequestBody AssignmentRequest request) {
-        return ResponseEntity.ok(ApiResponse.ok(assignmentService.update(assignmentId, request, auth.getName())));
-    }
-
-    @DeleteMapping("/assignments/{assignmentId}")
-    public ResponseEntity<ApiResponse<Void>> deleteAssignment(Authentication auth,
-                                                              @PathVariable("assignmentId") Long assignmentId) {
-        assignmentService.delete(assignmentId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @GetMapping("/assignments/{assignmentId}/submissions")
-    public ResponseEntity<ApiResponse<Page<SubmissionResponse>>> assignmentSubmissions(@PathVariable("assignmentId") Long assignmentId, Pageable pageable) {
-        return ResponseEntity.ok(ApiResponse.ok(submissionService.listByAssignment(assignmentId, pageable)));
-    }
-
-    @PostMapping("/submissions")
-    public ResponseEntity<ApiResponse<SubmissionResponse>> submit(Authentication auth,
-                                                                  @RequestBody SubmissionRequest request,
-                                                                  @RequestParam("assignmentId") Long assignmentId) {
-        return ResponseEntity.ok(ApiResponse.ok(submissionService.submit(request, assignmentId, auth.getName())));
-    }
-
-    @PatchMapping("/submissions/{submissionId}")
-    public ResponseEntity<ApiResponse<Void>> feedback(@PathVariable("submissionId") Long submissionId,
-                                                      @RequestBody SubmissionFeedbackRequest request) {
-        submissionService.feedback(submissionId, request);
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @DeleteMapping("/submissions/{submissionId}")
-    public ResponseEntity<ApiResponse<Void>> cancelSubmission(@PathVariable("submissionId") Long submissionId) {
-        submissionService.cancel(submissionId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
