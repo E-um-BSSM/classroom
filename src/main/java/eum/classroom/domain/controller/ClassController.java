@@ -38,113 +38,128 @@ public class ClassController {
     private final ScheduleService scheduleService;
 
     @PostMapping("/create")
-    public ResponseEntity<ApiResponse<ClassResponse>> createClass(Authentication auth,
-                                                                  @RequestBody ClassRequest request) {
+    public ResponseEntity<ApiResponse<ClassResponse>> createClass(
+            Authentication auth, @RequestBody ClassRequest request
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(classService.create(request, auth.getName())));
     }
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<ClassResponse>>> searchClasses(@RequestBody ClassSearchRequest request, Pageable pageable) {
+    public ResponseEntity<ApiResponse<Page<ClassResponse>>> searchClasses(
+            @RequestBody ClassSearchRequest request, Pageable pageable
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(classService.search(request, pageable)));
     }
 
     @GetMapping("/search/{classId}")
-    public ResponseEntity<ApiResponse<ClassResponse>> getClass(@PathVariable("classId") Long classId) {
+    public ResponseEntity<ApiResponse<ClassResponse>> getClass(
+            @PathVariable Long classId
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(classService.get(classId)));
     }
 
     @PatchMapping("/{classId}")
-    public ResponseEntity<ApiResponse<ClassResponse>> updateClass(Authentication auth,
-                                                                  @PathVariable("classId") Long classId,
-                                                                  @RequestBody ClassRequest request) {
+    public ResponseEntity<ApiResponse<ClassResponse>> updateClass(
+            Authentication auth, @PathVariable Long classId, @RequestBody ClassRequest request
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(classService.update(classId, request, auth.getName())));
     }
 
     @DeleteMapping("/{classId}")
-    public ResponseEntity<ApiResponse<Void>> deleteClass(Authentication auth,
-                                                         @PathVariable("classId") Long classId) {
+    public ResponseEntity<ApiResponse<Void>> deleteClass(
+            Authentication auth, @PathVariable Long classId
+    ) {
         classService.delete(classId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @PostMapping("/{classId}/invite")
-    public ResponseEntity<ApiResponse<Long>> createInviteCode(Authentication auth,
-                                                              @PathVariable("classId") Long classId) {
+    public ResponseEntity<ApiResponse<Long>> createInviteCode(
+            Authentication auth, @PathVariable Long classId
+    ) {
         Long code = memberService.createInviteCode(classId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(code));
     }
 
     @GetMapping("/{classId}/invite")
-    public ResponseEntity<ApiResponse<Long>> getInviteCode(Authentication auth,
-                                                           @PathVariable("classId") Long classId) {
+    public ResponseEntity<ApiResponse<Long>> getInviteCode(
+            Authentication auth, @PathVariable Long classId
+    ) {
         Long code = memberService.getInviteCode(classId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(code));
     }
 
     @PostMapping("/{classId}/join")
-    public ResponseEntity<ApiResponse<Void>> joinClass(Authentication auth,
-                                                       @PathVariable("classId") Long classId) {
+    public ResponseEntity<ApiResponse<Void>> joinClass(
+            Authentication auth, @PathVariable Long classId
+    ) {
         memberService.join(classId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @DeleteMapping("/{classId}/join")
-    public ResponseEntity<ApiResponse<Void>> cancelJoin(Authentication auth,
-                                                        @PathVariable("classId") Long classId) {
+    public ResponseEntity<ApiResponse<Void>> cancelJoin(
+            Authentication auth, @PathVariable Long classId
+    ) {
         memberService.cancelJoin(classId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @PatchMapping("/{classId}/accept")
-    public ResponseEntity<ApiResponse<MemberAcceptResponse>> acceptMember(Authentication auth,
-                                                                          @PathVariable("classId") Long classId,
-                                                                          @RequestParam("userId") String userId) {
+    public ResponseEntity<ApiResponse<MemberAcceptResponse>> acceptMember(
+            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(memberService.accept(classId, userId, auth.getName())));
     }
 
     @DeleteMapping("/{classId}/disagree")
-    public ResponseEntity<ApiResponse<Void>> disagreeMember(Authentication auth,
-                                                            @PathVariable("classId") Long classId,
-                                                            @RequestParam("userId") String userId) {
+    public ResponseEntity<ApiResponse<Void>> disagreeMember(
+            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
+    ) {
         memberService.disagree(classId, userId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @DeleteMapping("/{classId}/members")
-    public ResponseEntity<ApiResponse<Void>> kickMember(Authentication auth,
-                                                        @PathVariable("classId") Long classId,
-                                                        @RequestParam("userId") String userId) {
+    public ResponseEntity<ApiResponse<Void>> kickMember(
+            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
+    ) {
         memberService.kick(classId, userId, auth.getName());
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @GetMapping("/{classId}/schedules")
-    public ResponseEntity<ApiResponse<Page<ClassScheduleResponse>>> schedules(@PathVariable("classId") Long classId,  Pageable pageable) {
+    public ResponseEntity<ApiResponse<Page<ClassScheduleResponse>>> schedules(
+            @PathVariable Long classId,  Pageable pageable
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(scheduleService.list(classId, pageable)));
     }
 
     @PostMapping("/{classId}/schedules")
-    public ResponseEntity<ApiResponse<ClassScheduleResponse>> createSchedule(@PathVariable("classId") Long classId,
-                                                                             @RequestBody ClassScheduleRequest request) {
+    public ResponseEntity<ApiResponse<ClassScheduleResponse>> createSchedule(
+            @PathVariable Long classId, @RequestBody ClassScheduleRequest request
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(scheduleService.create(classId, request)));
     }
 
     @GetMapping("/{classId}/schedules/{scheduleId}")
-    public ResponseEntity<ApiResponse<ClassScheduleResponse>> getSchedule(@PathVariable("classId") Long classId,
-                                                                          @PathVariable("scheduleId") Long scheduleId) {
+    public ResponseEntity<ApiResponse<ClassScheduleResponse>> getSchedule(
+            @PathVariable Long classId, @PathVariable Long scheduleId
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(scheduleService.get(classId, scheduleId)));
     }
 
     @PutMapping("/{classId}/schedules/{schedulesId}")
-    public ResponseEntity<ApiResponse<ClassScheduleResponse>> updateSchedule(@PathVariable("classId") Long classId,
-                                                                             @PathVariable("schedulesId") Long schedulesId,
-                                                                             @RequestBody ClassScheduleRequest request) {
+    public ResponseEntity<ApiResponse<ClassScheduleResponse>> updateSchedule(
+            @PathVariable Long classId, @PathVariable Long schedulesId, @RequestBody ClassScheduleRequest request
+    ) {
         return ResponseEntity.ok(ApiResponse.ok(scheduleService.update(classId, schedulesId, request)));
     }
 
     @DeleteMapping("/{classId}/schedules/{schedulesId}")
-    public ResponseEntity<ApiResponse<Void>> deleteSchedule(@PathVariable("classId") Long classId,
-                                                            @PathVariable("schedulesId") Long schedulesId) {
+    public ResponseEntity<ApiResponse<Void>> deleteSchedule(
+            @PathVariable Long classId, @PathVariable Long schedulesId
+    ) {
         scheduleService.delete(classId, schedulesId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
