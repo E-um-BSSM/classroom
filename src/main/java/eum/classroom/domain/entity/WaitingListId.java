@@ -2,16 +2,15 @@ package eum.classroom.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import java.io.Serializable;
 
 @Embeddable
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
-public class WaitingListId {
+@EqualsAndHashCode
+public class WaitingListId implements Serializable {
     @Column(name = "class_id")
     private Long classId;
 
