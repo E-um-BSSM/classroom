@@ -2,16 +2,15 @@ package eum.classroom.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import java.io.Serializable;
 
 @Embeddable
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
-public class ScheduleUserId {
+@EqualsAndHashCode
+public class ScheduleUserId implements Serializable {
     @Column(name = "schedule_id")
     private Long scheduleId;
 

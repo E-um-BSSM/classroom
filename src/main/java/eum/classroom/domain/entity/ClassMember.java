@@ -1,10 +1,7 @@
 package eum.classroom.domain.entity;
 
 import eum.classroom.global.constclass.ClassRole;
-import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -21,6 +18,11 @@ public class ClassMember {
 
     @EmbeddedId
     private ClassMemberId id;
+
+    @MapsId("classId")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "class_id")
+    private ClassRoom classRoom;
 
     @Builder.Default
     @Column(nullable = false)
