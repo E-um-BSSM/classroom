@@ -5,7 +5,6 @@ import eum.classroom.domain.service.MemberService;
 import eum.classroom.global.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,56 +16,56 @@ public class ClassMemberController {
 
     @PostMapping("/{classId}/invite")
     public ResponseEntity<ApiResponse<Long>> createInviteCode(
-            Authentication auth, @PathVariable Long classId
+            @PathVariable Long classId
     ) {
-        Long code = memberService.createInviteCode(classId, auth.getName());
+        Long code = memberService.createInviteCode(classId);
         return ResponseEntity.ok(ApiResponse.ok(code));
     }
 
     @GetMapping("/{classId}/invite")
     public ResponseEntity<ApiResponse<Long>> getInviteCode(
-            Authentication auth, @PathVariable Long classId
+            @PathVariable Long classId
     ) {
-        Long code = memberService.getInviteCode(classId, auth.getName());
+        Long code = memberService.getInviteCode(classId);
         return ResponseEntity.ok(ApiResponse.ok(code));
     }
 
     @PostMapping("/{classId}/join")
     public ResponseEntity<ApiResponse<Void>> joinClass(
-            Authentication auth, @PathVariable Long classId
+            @PathVariable Long classId
     ) {
-        memberService.join(classId, auth.getName());
+        memberService.join(classId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @DeleteMapping("/{classId}/join")
     public ResponseEntity<ApiResponse<Void>> cancelJoin(
-            Authentication auth, @PathVariable Long classId
+            @PathVariable Long classId
     ) {
-        memberService.cancelJoin(classId, auth.getName());
+        memberService.cancelJoin(classId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @PatchMapping("/{classId}/accept")
     public ResponseEntity<ApiResponse<MemberAcceptResponse>> acceptMember(
-            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
+            @PathVariable Long classId, @RequestParam("userId") String userId
     ) {
-        return ResponseEntity.ok(ApiResponse.ok(memberService.accept(classId, userId, auth.getName())));
+        return ResponseEntity.ok(ApiResponse.ok(memberService.accept(classId, userId)));
     }
 
     @DeleteMapping("/{classId}/disagree")
     public ResponseEntity<ApiResponse<Void>> disagreeMember(
-            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
+            @PathVariable Long classId, @RequestParam("userId") String userId
     ) {
-        memberService.disagree(classId, userId, auth.getName());
+        memberService.disagree(classId, userId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 
     @DeleteMapping("/{classId}/members")
     public ResponseEntity<ApiResponse<Void>> kickMember(
-            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
+            @PathVariable Long classId, @RequestParam("userId") String userId
     ) {
-        memberService.kick(classId, userId, auth.getName());
+        memberService.kick(classId, userId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 }

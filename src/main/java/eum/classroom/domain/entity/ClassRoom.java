@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -68,5 +69,4 @@ public class ClassRoom {
     public void updateClassCode(Long classCode) {
         this.classRoomCode = classCode;
     }
-
 }

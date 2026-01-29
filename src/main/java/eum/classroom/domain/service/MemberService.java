@@ -9,6 +9,7 @@ import eum.classroom.domain.entity.WaitingListId;
 import eum.classroom.domain.repository.ClassMemberRepository;
 import eum.classroom.domain.repository.ClassRoomRepository;
 import eum.classroom.domain.repository.WaitingListRepository;
+import eum.classroom.global.config.SecurityUtil;
 import eum.classroom.global.constclass.ClassRole;
 import eum.classroom.global.exception.BadRequestException;
 import eum.classroom.global.exception.NotFoundException;
@@ -29,7 +30,8 @@ public class MemberService {
     private final Random random = new Random();
 
     @Transactional
-    public Long createInviteCode(Long classId, String actorId) {
+    public Long createInviteCode(Long classId) {
+        String actorId = SecurityUtil.getCurrentUserId();
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         assertMentor(classRoom, actorId);
@@ -39,7 +41,8 @@ public class MemberService {
     }
 
     @Transactional(readOnly = true)
-    public Long getInviteCode(Long classId, String actorId) {
+    public Long getInviteCode(Long classId) {
+        String actorId = SecurityUtil.getCurrentUserId();
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         assertMentor(classRoom, actorId);
@@ -47,8 +50,9 @@ public class MemberService {
     }
 
     @Transactional
-    public void join(Long classId, String userId) {
-        WaitingListId id = new WaitingListId(classId, userId);
+    public void join(Long classId) {
+        String actorId = SecurityUtil.getCurrentUserId();
+        WaitingListId id = new WaitingListId(classId, actorId);
         waitingListRepository.findById(id).ifPresent(wl -> {
             throw new BadRequestException("Already requested");
         });
@@ -56,13 +60,15 @@ public class MemberService {
     }
 
     @Transactional
-    public void cancelJoin(Long classId, String userId) {
-        WaitingListId id = new WaitingListId(classId, userId);
+    public void cancelJoin(Long classId) {
+        String actorId = SecurityUtil.getCurrentUserId();
+        WaitingListId id = new WaitingListId(classId, actorId);
         waitingListRepository.deleteById(id);
     }
 
     @Transactional
-    public MemberAcceptResponse accept(Long classId, String userId, String actorId) {
+    public MemberAcceptResponse accept(Long classId, String userId) {
+        String actorId = SecurityUtil.getCurrentUserId();
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         assertMentor(classRoom, actorId);
@@ -84,7 +90,8 @@ public class MemberService {
     }
 
     @Transactional
-    public void disagree(Long classId, String userId, String actorId) {
+    public void disagree(Long classId, String userId) {
+        String actorId = SecurityUtil.getCurrentUserId();
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         assertMentor(classRoom, actorId);
@@ -93,7 +100,8 @@ public class MemberService {
     }
 
     @Transactional
-    public void kick(Long classId, String userId, String actorId) {
+    public void kick(Long classId, String userId) {
+        String actorId = SecurityUtil.getCurrentUserId();
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         assertMentor(classRoom, actorId);
@@ -102,7 +110,8 @@ public class MemberService {
     }
 
     @Transactional(readOnly = true)
-    public void validateMentor(Long classId, String actorId) {
+    public void validateMentor(Long classId) {
+        String actorId = SecurityUtil.getCurrentUserId();
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         assertMentor(classRoom, actorId);
