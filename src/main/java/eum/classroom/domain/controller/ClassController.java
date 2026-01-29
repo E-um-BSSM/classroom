@@ -1,166 +1,58 @@
 package eum.classroom.domain.controller;
 
 import eum.classroom.domain.dto.request.ClassRequest;
-import eum.classroom.domain.dto.request.ClassScheduleRequest;
 import eum.classroom.domain.dto.request.ClassSearchRequest;
 import eum.classroom.domain.dto.response.ClassResponse;
-import eum.classroom.domain.dto.response.ClassScheduleResponse;
-import eum.classroom.domain.dto.response.MemberAcceptResponse;
-import eum.classroom.domain.service.ClassService;
-import eum.classroom.domain.service.MemberService;
-import eum.classroom.domain.service.ScheduleService;
+import eum.classroom.domain.service.ClassReadService;
+import eum.classroom.domain.service.ClassWriteService;
 import eum.classroom.global.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/classes")
 @RequiredArgsConstructor
 public class ClassController {
 
-    private final ClassService classService;
-    private final MemberService memberService;
-    private final ScheduleService scheduleService;
+    private final ClassReadService classReadService;
+    private final ClassWriteService classWriteService;
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<ApiResponse<ClassResponse>> createClass(
-            Authentication auth, @RequestBody ClassRequest request
+            @RequestBody ClassRequest request
     ) {
-        return ResponseEntity.ok(ApiResponse.ok(classService.create(request, auth.getName())));
+        return ResponseEntity.ok(ApiResponse.ok(classWriteService.create(request)));
     }
 
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<ClassResponse>>> searchClasses(
-            @RequestBody ClassSearchRequest request, Pageable pageable
+    @GetMapping
+    public ResponseEntity<ApiResponse<Page<ClassResponse>>> getClassList(
+            @ModelAttribute ClassSearchRequest request, Pageable pageable
     ) {
-        return ResponseEntity.ok(ApiResponse.ok(classService.search(request, pageable)));
+        return ResponseEntity.ok(ApiResponse.ok(classReadService.getClassList(request, pageable)));
     }
 
-    @GetMapping("/search/{classId}")
+    @GetMapping("/{classId}")
     public ResponseEntity<ApiResponse<ClassResponse>> getClass(
             @PathVariable Long classId
     ) {
-        return ResponseEntity.ok(ApiResponse.ok(classService.get(classId)));
+        return ResponseEntity.ok(ApiResponse.ok(classReadService.getClass(classId)));
     }
 
     @PatchMapping("/{classId}")
     public ResponseEntity<ApiResponse<ClassResponse>> updateClass(
-            Authentication auth, @PathVariable Long classId, @RequestBody ClassRequest request
+            @PathVariable Long classId, @RequestBody ClassRequest request
     ) {
-        return ResponseEntity.ok(ApiResponse.ok(classService.update(classId, request, auth.getName())));
+        return ResponseEntity.ok(ApiResponse.ok(classWriteService.update(classId, request)));
     }
 
     @DeleteMapping("/{classId}")
     public ResponseEntity<ApiResponse<Void>> deleteClass(
-            Authentication auth, @PathVariable Long classId
+            @PathVariable Long classId
     ) {
-        classService.delete(classId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @PostMapping("/{classId}/invite")
-    public ResponseEntity<ApiResponse<Long>> createInviteCode(
-            Authentication auth, @PathVariable Long classId
-    ) {
-        Long code = memberService.createInviteCode(classId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(code));
-    }
-
-    @GetMapping("/{classId}/invite")
-    public ResponseEntity<ApiResponse<Long>> getInviteCode(
-            Authentication auth, @PathVariable Long classId
-    ) {
-        Long code = memberService.getInviteCode(classId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(code));
-    }
-
-    @PostMapping("/{classId}/join")
-    public ResponseEntity<ApiResponse<Void>> joinClass(
-            Authentication auth, @PathVariable Long classId
-    ) {
-        memberService.join(classId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @DeleteMapping("/{classId}/join")
-    public ResponseEntity<ApiResponse<Void>> cancelJoin(
-            Authentication auth, @PathVariable Long classId
-    ) {
-        memberService.cancelJoin(classId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @PatchMapping("/{classId}/accept")
-    public ResponseEntity<ApiResponse<MemberAcceptResponse>> acceptMember(
-            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
-    ) {
-        return ResponseEntity.ok(ApiResponse.ok(memberService.accept(classId, userId, auth.getName())));
-    }
-
-    @DeleteMapping("/{classId}/disagree")
-    public ResponseEntity<ApiResponse<Void>> disagreeMember(
-            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
-    ) {
-        memberService.disagree(classId, userId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @DeleteMapping("/{classId}/members")
-    public ResponseEntity<ApiResponse<Void>> kickMember(
-            Authentication auth, @PathVariable Long classId, @RequestParam("userId") String userId
-    ) {
-        memberService.kick(classId, userId, auth.getName());
-        return ResponseEntity.ok(ApiResponse.ok(null));
-    }
-
-    @GetMapping("/{classId}/schedules")
-    public ResponseEntity<ApiResponse<Page<ClassScheduleResponse>>> schedules(
-            @PathVariable Long classId,  Pageable pageable
-    ) {
-        return ResponseEntity.ok(ApiResponse.ok(scheduleService.list(classId, pageable)));
-    }
-
-    @PostMapping("/{classId}/schedules")
-    public ResponseEntity<ApiResponse<ClassScheduleResponse>> createSchedule(
-            @PathVariable Long classId, @RequestBody ClassScheduleRequest request
-    ) {
-        return ResponseEntity.ok(ApiResponse.ok(scheduleService.create(classId, request)));
-    }
-
-    @GetMapping("/{classId}/schedules/{scheduleId}")
-    public ResponseEntity<ApiResponse<ClassScheduleResponse>> getSchedule(
-            @PathVariable Long classId, @PathVariable Long scheduleId
-    ) {
-        return ResponseEntity.ok(ApiResponse.ok(scheduleService.get(classId, scheduleId)));
-    }
-
-    @PutMapping("/{classId}/schedules/{schedulesId}")
-    public ResponseEntity<ApiResponse<ClassScheduleResponse>> updateSchedule(
-            @PathVariable Long classId, @PathVariable Long schedulesId, @RequestBody ClassScheduleRequest request
-    ) {
-        return ResponseEntity.ok(ApiResponse.ok(scheduleService.update(classId, schedulesId, request)));
-    }
-
-    @DeleteMapping("/{classId}/schedules/{schedulesId}")
-    public ResponseEntity<ApiResponse<Void>> deleteSchedule(
-            @PathVariable Long classId, @PathVariable Long schedulesId
-    ) {
-        scheduleService.delete(classId, schedulesId);
+        classWriteService.delete(classId);
         return ResponseEntity.ok(ApiResponse.ok(null));
     }
 }
