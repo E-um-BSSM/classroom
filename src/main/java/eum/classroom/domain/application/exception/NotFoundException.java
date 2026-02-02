@@ -1,4 +1,4 @@
-package eum.classroom.global.exception;
+package eum.classroom.domain.application.exception;
 
 public class NotFoundException extends RuntimeException {
     public NotFoundException(String message) {
