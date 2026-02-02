@@ -1,4 +1,4 @@
-package eum.classroom.domain.repository;
+package eum.classroom.domain.application.repository;
 
 import eum.classroom.domain.entity.ScheduleUser;
 import eum.classroom.domain.entity.ScheduleUserId;

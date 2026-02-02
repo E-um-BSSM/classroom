@@ -1,8 +1,8 @@
 package eum.classroom.global.advice;
 
 import eum.classroom.global.dto.ApiResponse;
-import eum.classroom.global.exception.BadRequestException;
-import eum.classroom.global.exception.NotFoundException;
+import eum.classroom.domain.application.exception.BadRequestException;
+import eum.classroom.domain.application.exception.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

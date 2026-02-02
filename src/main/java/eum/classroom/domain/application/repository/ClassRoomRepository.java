@@ -1,4 +1,4 @@
-package eum.classroom.domain.repository;
+package eum.classroom.domain.application.repository;
 
 import eum.classroom.domain.dto.response.ClassResponse;
 import eum.classroom.domain.entity.ClassRoom;
