@@ -30,16 +30,18 @@ public class ClassRoom {
     private String description; // 클래스 부가설명
 
     @Column(name = "class_code")
-    private Long classRoomCode; // 클래스 초대코드 (만료 있음!)
+    private String classRoomCode; // 클래스 초대코드 (만료 있음!)
 
     @Builder.Default
-    @Column(name = "difficulty", nullable = false, columnDefinition = "integer default 0")
-    private Long difficultyLevel = (Long)0L; // 클래스 난이도 [0은 측정안됨]
+    @Column(name = "difficulty", nullable = false, columnDefinition = "bigint default 0")
+    private Long difficultyLevel = 0L; // 클래스 난이도 [0은 측정안됨]
 
+    @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false, name = "access_scope")
     private AccessScope accessScope = AccessScope.PRIVATE; // 클래스 공개 범위
 
+    @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false, name = "status")
     private ClassStatus classStatus = ClassStatus.ARCHIVED; // 클래스 현재 상태
