@@ -1,7 +1,12 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
+  application:
+    name: classroom-service
+  cloud:
+    compatibility-verifier:
+      enabled: false
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/eum_classroom}
     username: ${SPRING_DATASOURCE_USERNAME:root}

@@ -24,6 +24,7 @@ public class ClassMember {
     @JoinColumn(name = "class_id")
     private ClassRoom classRoom;
 
+    @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false)
     private ClassRole role = ClassRole.MENTEE;
