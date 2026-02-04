@@ -1,0 +1,74 @@
+package eum.classroom.domain.schedule.adapter.controller;
+
+import eum.classroom.domain.schedule.application.dto.request.ScheduleRequest;
+import eum.classroom.domain.schedule.application.dto.response.ScheduleCreateResponse;
+import eum.classroom.domain.schedule.application.usecase.CreateScheduleUseCase;
+import eum.classroom.domain.schedule.application.usecase.DeleteScheduleUseCase;
+import eum.classroom.domain.schedule.application.usecase.UpdateScheduleUseCase;
+import eum.classroom.global.dto.ApiResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/classes/{classroomId}/schedules")
+@RequiredArgsConstructor
+public class ScheduleController {
+
+    private final CreateScheduleUseCase createScheduleUseCase;
+    private final UpdateScheduleUseCase updateScheduleUseCase;
+    private final DeleteScheduleUseCase deleteScheduleUseCase;
+
+    /**
+     * Create
+     *
+     * @param classroomId
+     * @param scheduleRequest
+     * @return
+     */
+    @PostMapping
+    public ResponseEntity<ApiResponse<ScheduleCreateResponse>> createSchedule(
+            @PathVariable Long classroomId,
+            @RequestBody @Valid ScheduleRequest scheduleRequest
+            ) {
+        ScheduleCreateResponse response = createScheduleUseCase.create(scheduleRequest, classroomId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(response));
+    }
+
+    /**
+     * Update
+     * @param classroomId
+     * @param scheduleId
+     * @param scheduleRequest
+     * @return
+     */
+    @PatchMapping("/{scheduleId}")
+    public ResponseEntity<Void> updateSchedule(
+            @PathVariable Long classroomId,
+            @PathVariable Long scheduleId,
+            @RequestBody @Valid ScheduleRequest scheduleRequest
+    ) {
+        updateScheduleUseCase.update(scheduleRequest, classroomId, scheduleId);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    /**
+     * Delete
+     * @param classroomId
+     * @param scheduleId
+     * @return
+     */
+    @DeleteMapping("/{scheduleId}")
+    public ResponseEntity<Void> deleteSchedule(
+            @PathVariable Long classroomId,
+            @PathVariable Long scheduleId
+    ) {
+        deleteScheduleUseCase.delete(classroomId, scheduleId);
+
+        return ResponseEntity.noContent().build();
+    }
+}

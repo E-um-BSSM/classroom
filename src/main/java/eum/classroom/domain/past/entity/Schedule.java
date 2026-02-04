@@ -16,8 +16,8 @@ public class Schedule {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "class_id", nullable = false)
-    private Long classId;
+    @Column(name = "classroom_id", nullable = false)
+    private Long classroomId;
 
     @Column(nullable = false)
     private String title;
@@ -31,6 +31,7 @@ public class Schedule {
     @Column(name = "end_time", nullable = false)
     private LocalDateTime endTime;
 
+    @Column(nullable = false)
     private String location;
 
     public void update(String title, String description, LocalDateTime startTime, LocalDateTime endTime, String location) {
