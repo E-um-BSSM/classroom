@@ -1,9 +1,9 @@
-package eum.classroom.domain.classroom.application.dto.response;
+package eum.classroom.domain.member.application.dto.response;
 
 import java.time.LocalDateTime;
 
 public record WaitingListSearchResponse(
         String userId,
-        LocalDateTime joinedAt
+        LocalDateTime addedAt
 ) {
 }

@@ -1,7 +1,7 @@
 package eum.classroom.domain.past.entity;
 
 import eum.classroom.global.constclass.AccessScope;
-import eum.classroom.global.constclass.ClassStatus;
+import eum.classroom.global.constclass.ClassroomStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -43,7 +43,7 @@ public class ClassRoom {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false, name = "status")
-    private ClassStatus classStatus = ClassStatus.ARCHIVED; // 클래스 현재 상태
+    private ClassroomStatus classStatus = ClassroomStatus.ARCHIVED; // 클래스 현재 상태
 
     @Column(nullable = false, name = "created_by")
     private String createdBy; // 클래스 만든 사용자 고유 아이디
@@ -60,7 +60,7 @@ public class ClassRoom {
     @OneToMany(mappedBy = "classRoom", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ClassMember> classMembers = new ArrayList<>(); // 클래스 맴버와의 매핑
 
-    public void update(String title, String description, Long difficultyLevel, ClassStatus status) {
+    public void update(String title, String description, Long difficultyLevel, ClassroomStatus status) {
         this.title = title;
         this.description = description;
         this.difficultyLevel = difficultyLevel;

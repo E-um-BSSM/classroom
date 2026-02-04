@@ -12,8 +12,8 @@ import java.io.Serializable;
 @AllArgsConstructor
 @EqualsAndHashCode
 public class WaitingListId implements Serializable {
-    @Column(name = "class_id")
-    private Long classId;
+    @Column(name = "classroom_id")
+    private Long classroomId;
 
     @Column(name = "user_id")
     private String userId;

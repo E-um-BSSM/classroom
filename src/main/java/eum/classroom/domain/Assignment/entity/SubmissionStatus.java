@@ -1,4 +1,4 @@
-package eum.classroom.domain.submission.entity;
+package eum.classroom.domain.Assignment.entity;
 
 public enum SubmissionStatus {
     SUBMITTED,

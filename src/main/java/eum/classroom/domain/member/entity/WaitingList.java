@@ -22,5 +22,5 @@ public class WaitingList {
 
     @CreationTimestamp
     @Column(name = "joined_at", nullable = false)
-    private LocalDateTime joinedAt;
+    private LocalDateTime addedAt;
 }

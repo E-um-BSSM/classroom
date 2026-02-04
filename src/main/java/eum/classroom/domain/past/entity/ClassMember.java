@@ -1,6 +1,6 @@
 package eum.classroom.domain.past.entity;
 
-import eum.classroom.global.constclass.ClassRole;
+import eum.classroom.global.constclass.ClassroomRole;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -27,7 +27,7 @@ public class ClassMember {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false)
-    private ClassRole role = ClassRole.MENTEE;
+    private ClassroomRole role = ClassroomRole.MENTEE;
 
     @CreationTimestamp
     @Column(nullable = false, name = "joined_at")
