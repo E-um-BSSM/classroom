@@ -1,7 +1,7 @@
 package eum.classroom.domain.member.entity;
 
-import eum.classroom.domain.classroom.entity.ClassRoom;
-import eum.classroom.global.constclass.ClassRole;
+import eum.classroom.domain.classroom.entity.Classroom;
+import eum.classroom.global.constclass.ClassroomRole;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -9,26 +9,24 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "class_members")
+@Table(name = "classroom_members")
 @Getter
-@EqualsAndHashCode(of = "id")
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class ClassMember {
+public class ClassroomMember {
 
     @EmbeddedId
-    private ClassMemberId id;
+    private ClassroomMemberId id;
 
-    @MapsId("classId")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "class_id")
-    private ClassRoom classRoom;
+    private Classroom classroom;
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false)
-    private ClassRole role = ClassRole.MENTEE;
+    private ClassroomRole role = ClassroomRole.MENTEE;
 
     @CreationTimestamp
     @Column(nullable = false, name = "joined_at")

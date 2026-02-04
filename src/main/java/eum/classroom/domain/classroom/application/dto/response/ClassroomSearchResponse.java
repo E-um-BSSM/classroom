@@ -2,10 +2,10 @@ package eum.classroom.domain.classroom.application.dto.response;
 
 import java.util.List;
 
-public record ClassSearchResponse(
-        Long classId,
+public record ClassroomSearchResponse(
+        Long classroomId,
         String title,
-        String classCode,
+        String classroomCode,
         String description,
         List<String> tags,
         Long difficulty,

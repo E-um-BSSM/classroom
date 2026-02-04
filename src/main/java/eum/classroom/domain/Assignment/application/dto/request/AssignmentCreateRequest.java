@@ -1,4 +1,4 @@
-package eum.classroom.domain.submission.application.dto.request;
+package eum.classroom.domain.Assignment.application.dto.request;
 
 import java.time.LocalDateTime;
 

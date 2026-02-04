@@ -1,8 +1,7 @@
 package eum.classroom.domain.classroom.entity;
 
-import eum.classroom.domain.member.entity.ClassMember;
 import eum.classroom.global.constclass.AccessScope;
-import eum.classroom.global.constclass.ClassStatus;
+import eum.classroom.global.constclass.ClassroomStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -16,8 +15,8 @@ import java.util.List;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder
 @Getter
-@Table(name = "classes")
-public class ClassRoom {
+@Table(name = "classrooms")
+public class Classroom {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; // 클래스 고유 아이디
@@ -29,11 +28,11 @@ public class ClassRoom {
     private String description; // 클래스 부가설명
 
     @Column(name = "class_code")
-    private String classRoomCode; // 클래스 초대코드 (만료 있음!)
+    private String classroomCode; // 클래스 초대코드 (만료 있음!)
 
     @Builder.Default
     @Column(name = "difficulty", nullable = false, columnDefinition = "bigint default 0")
-    private Long difficultyLevel = 0L; // 클래스 난이도 [0은 측정안됨]
+    private Long difficulty = 0L; // 클래스 난이도 [0은 측정안됨]
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
@@ -43,7 +42,7 @@ public class ClassRoom {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false, name = "status")
-    private ClassStatus classStatus = ClassStatus.ARCHIVED; // 클래스 현재 상태
+    private ClassroomStatus classroomStatus = ClassroomStatus.ARCHIVED; // 클래스 현재 상태
 
     @Column(nullable = false, name = "created_by")
     private String createdBy; // 클래스 만든 사용자 고유 아이디
@@ -54,16 +53,16 @@ public class ClassRoom {
 
     @Builder.Default
     @OneToMany(mappedBy = "classRoom", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ClassTag> classTags = new ArrayList<>(); // 클래스 태그와의 매핑
+    private List<ClassroomTag> classroomTags = new ArrayList<>(); // 클래스 태그와의 매핑
 
     @Builder.Default
     @OneToMany(mappedBy = "classRoom", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ClassMember> classMembers = new ArrayList<>(); // 클래스 맴버와의 매핑
+    private List<ClassroomMember> classroomMembers = new ArrayList<>(); // 클래스 맴버와의 매핑
 
-    public void update(String title, String description, Long difficultyLevel, ClassStatus status) {
+    public void update(String title, String description, Long difficulty, ClassroomStatus status) {
         this.title = title;
         this.description = description;
-        this.difficultyLevel = difficultyLevel;
+        this.difficulty = difficulty;
         this.classStatus = status;
     }
 }

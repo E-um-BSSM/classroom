@@ -1,14 +1,14 @@
 package eum.classroom.domain.classroom.application.dto.request;
 
-import eum.classroom.domain.classroom.entity.ClassStatus;
+import eum.classroom.global.constclass.ClassroomStatus;
 
 import java.util.List;
 
-public record ClassCreateRequest(
+public record ClassroomCreateRequest(
         String title,
         String description,
         Long difficulty,
         List<String> tags,
-        ClassStatus status
+        ClassroomStatus status
 ) {
 }

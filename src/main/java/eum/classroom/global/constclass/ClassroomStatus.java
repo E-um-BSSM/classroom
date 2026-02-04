@@ -1,6 +1,6 @@
 package eum.classroom.global.constclass;
 
-public enum ClassStatus {
+public enum ClassroomStatus {
     ACTIVE,
     ARCHIVED,
     STOPPED,
