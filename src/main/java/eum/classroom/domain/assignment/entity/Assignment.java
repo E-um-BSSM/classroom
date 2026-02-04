@@ -1,4 +1,4 @@
-package eum.classroom.domain.Assignment.entity;
+package eum.classroom.domain.assignment.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

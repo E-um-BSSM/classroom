@@ -1,4 +1,4 @@
-package eum.classroom.domain.Assignment.application.repository;
+package eum.classroom.domain.assignment.application.repository;
 
 import eum.classroom.domain.classroom.entity.Classroom;
 import org.springframework.data.jpa.repository.JpaRepository;
