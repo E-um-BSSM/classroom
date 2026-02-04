@@ -2,9 +2,13 @@ package eum.classroom.domain.schedule.adapter.controller;
 
 import eum.classroom.domain.schedule.application.dto.request.ScheduleRequest;
 import eum.classroom.domain.schedule.application.dto.response.ScheduleCreateResponse;
+import eum.classroom.domain.schedule.application.dto.response.ScheduleListResponse;
 import eum.classroom.domain.schedule.application.usecase.CreateScheduleUseCase;
 import eum.classroom.domain.schedule.application.usecase.DeleteScheduleUseCase;
 import eum.classroom.domain.schedule.application.usecase.UpdateScheduleUseCase;
+import eum.classroom.domain.schedule.application.dto.response.ScheduleResponse;
+import eum.classroom.domain.schedule.application.usecase.GetScheduleListUseCase;
+import eum.classroom.domain.schedule.application.usecase.GetScheduleUseCase;
 import eum.classroom.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +24,8 @@ public class ScheduleController {
     private final CreateScheduleUseCase createScheduleUseCase;
     private final UpdateScheduleUseCase updateScheduleUseCase;
     private final DeleteScheduleUseCase deleteScheduleUseCase;
+    private final GetScheduleUseCase getScheduleUseCase;
+    private final GetScheduleListUseCase getScheduleListUseCase;
 
     /**
      * Create
@@ -36,6 +42,36 @@ public class ScheduleController {
         ScheduleCreateResponse response = createScheduleUseCase.create(scheduleRequest, classroomId);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(response));
+    }
+
+    /**
+     * Get Single
+     * @param classroomId
+     * @param scheduleId
+     * @return
+     */
+    @GetMapping("/{scheduleId}")
+    public ResponseEntity<ApiResponse<ScheduleResponse>> getSchedule(
+            @PathVariable Long classroomId,
+            @PathVariable Long scheduleId
+    ) {
+        ScheduleResponse response = getScheduleUseCase.get(classroomId, scheduleId);
+
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    /**
+     * Get List
+     * @param classroomId
+     * @return
+     */
+    @GetMapping
+    public ResponseEntity<ApiResponse<ScheduleListResponse>> getScheduleList(
+            @PathVariable Long classroomId
+    ) {
+        ScheduleListResponse response = getScheduleListUseCase.getList(classroomId);
+
+        return ResponseEntity.ok(ApiResponse.ok(response));
     }
 
     /**
