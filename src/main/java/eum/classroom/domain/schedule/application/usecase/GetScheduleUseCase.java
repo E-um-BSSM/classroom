@@ -15,6 +15,7 @@ public class GetScheduleUseCase {
 
     private final ScheduleRepository scheduleRepository;
 
+    @Transactional(readOnly = true)
     public ScheduleResponse get(Long classroomId, Long scheduleId) {
         Schedule schedule = scheduleRepository.findByIdAndClassroomId(scheduleId, classroomId)
                 .orElseThrow(ScheduleNotFoundException::new);

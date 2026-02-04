@@ -1,14 +1,12 @@
 package eum.classroom.domain.schedule.adapter.controller;
 
+import eum.classroom.domain.schedule.application.dto.request.ScheduleCheckRequest;
 import eum.classroom.domain.schedule.application.dto.request.ScheduleRequest;
+import eum.classroom.domain.schedule.application.dto.response.ScheduleCheckResponse;
 import eum.classroom.domain.schedule.application.dto.response.ScheduleCreateResponse;
 import eum.classroom.domain.schedule.application.dto.response.ScheduleListResponse;
-import eum.classroom.domain.schedule.application.usecase.CreateScheduleUseCase;
-import eum.classroom.domain.schedule.application.usecase.DeleteScheduleUseCase;
-import eum.classroom.domain.schedule.application.usecase.UpdateScheduleUseCase;
+import eum.classroom.domain.schedule.application.usecase.*;
 import eum.classroom.domain.schedule.application.dto.response.ScheduleResponse;
-import eum.classroom.domain.schedule.application.usecase.GetScheduleListUseCase;
-import eum.classroom.domain.schedule.application.usecase.GetScheduleUseCase;
 import eum.classroom.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +24,7 @@ public class ScheduleController {
     private final DeleteScheduleUseCase deleteScheduleUseCase;
     private final GetScheduleUseCase getScheduleUseCase;
     private final GetScheduleListUseCase getScheduleListUseCase;
+    private final GetSchedulePossibleUseCase getSchedulePossibleUseCase;
 
     /**
      * Create
@@ -106,5 +105,23 @@ public class ScheduleController {
         deleteScheduleUseCase.delete(classroomId, scheduleId);
 
         return ResponseEntity.noContent().build();
+    }
+
+    /**
+     * 사용자가 이 스케줄이 가능한지 아닌지 판단
+     * @param classroomId
+     * @param scheduleId
+     * @param userId
+     * @return
+     */
+    @GetMapping("/{scheduleId}/users/{userId}")
+    public ResponseEntity<ApiResponse<ScheduleCheckResponse>> getScheduleUserCheck(
+            @PathVariable Long classroomId,
+            @PathVariable Long scheduleId,
+            @PathVariable String userId
+    ) {
+        ScheduleCheckRequest request = new ScheduleCheckRequest(scheduleId, userId);
+        ScheduleCheckResponse response = getSchedulePossibleUseCase.check(request);
+        return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

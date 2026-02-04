@@ -17,6 +17,7 @@ public class GetScheduleListUseCase {
 
     private final ScheduleRepository scheduleRepository;
 
+    @Transactional(readOnly = true)
     public ScheduleListResponse getList(Long classroomId) {
         List<Schedule> schedules = scheduleRepository.findAllByClassroomId(classroomId);
         List<ScheduleResponse> scheduleList = schedules.stream().map(ScheduleResponse::from).toList();
