@@ -1,6 +1,6 @@
 package eum.classroom.global.constclass;
 
-public enum ClassRole {
+public enum ClassroomRole {
     MENTOR,
     MENTEE
 }

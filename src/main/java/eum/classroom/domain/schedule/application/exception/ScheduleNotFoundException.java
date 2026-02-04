@@ -1,6 +1,8 @@
 package eum.classroom.domain.schedule.application.exception;
 
-public class ScheduleNotFoundException extends RuntimeException {
+import eum.classroom.global.exception.ScheduleException;
+
+public class ScheduleNotFoundException extends ScheduleException {
     public ScheduleNotFoundException() {
         super("해당 schedule은 존재하지 않습니다.");
     }
