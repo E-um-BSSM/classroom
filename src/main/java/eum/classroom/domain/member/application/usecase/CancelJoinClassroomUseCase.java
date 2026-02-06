@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class CancelJoinClassUseCase {
+public class CancelJoinClassroomUseCase {
 
     private final WaitingListRepository waitingListRepository;
 

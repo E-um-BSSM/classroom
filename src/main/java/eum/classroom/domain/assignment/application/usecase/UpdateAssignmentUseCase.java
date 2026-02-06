@@ -15,7 +15,7 @@ public class UpdateAssignmentUseCase {
     private final AssignmentRepository assignmentRepository;
 
     @Transactional
-    public void updateAssignment(AssignmentCreateRequest request, Long classroomId, Long assignmentId) {
+    public void updateAssignment(AssignmentCreateRequest request, Long assignmentId) {
         Assignment assignment = assignmentRepository.findById(assignmentId)
                 .orElseThrow(AssignmentNotFoundException::new);
 
