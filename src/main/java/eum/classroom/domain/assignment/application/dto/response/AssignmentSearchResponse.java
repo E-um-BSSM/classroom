@@ -1,6 +1,6 @@
-package eum.classroom.domain.Assignment.application.dto.response;
+package eum.classroom.domain.assignment.application.dto.response;
 
-import eum.classroom.domain.Assignment.entity.SubmissionStatus;
+import eum.classroom.domain.assignment.entity.SubmissionStatus;
 
 import java.time.LocalDateTime;
 
