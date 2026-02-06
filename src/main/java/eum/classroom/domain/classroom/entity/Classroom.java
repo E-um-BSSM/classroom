@@ -1,5 +1,6 @@
 package eum.classroom.domain.classroom.entity;
 
+import eum.classroom.domain.member.entity.ClassroomMember;
 import eum.classroom.global.constclass.AccessScope;
 import eum.classroom.global.constclass.ClassroomStatus;
 import jakarta.persistence.*;
@@ -59,10 +60,11 @@ public class Classroom {
     @OneToMany(mappedBy = "classRoom", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ClassroomMember> classroomMembers = new ArrayList<>(); // 클래스 맴버와의 매핑
 
-    public void update(String title, String description, Long difficulty, ClassroomStatus status) {
+    public void update(String title, String description, Long difficulty, AccessScope accessScope, ClassroomStatus status) {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
-        this.classStatus = status;
+        this.accessScope = accessScope;
+        this.classroomStatus = status;
     }
 }

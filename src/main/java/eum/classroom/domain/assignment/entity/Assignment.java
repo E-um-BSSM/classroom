@@ -1,4 +1,4 @@
-package eum.classroom.domain.Assignment.entity;
+package eum.classroom.domain.assignment.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -17,8 +17,8 @@ public class Assignment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "class_id",  nullable = false)
-    private String classId;
+    @Column(name = "classroom_id",  nullable = false)
+    private Long classroomId;
 
     @Column(nullable = false)
     private String title;
@@ -35,4 +35,11 @@ public class Assignment {
 
     @Column(nullable = false)
     private Long difficulty;
+
+    public void update(String title, String description, LocalDateTime dueDate, Long difficulty) {
+        this.title = title;
+        this.description = description;
+        this.dueDate = dueDate;
+        this.difficulty = difficulty;
+    }
 }

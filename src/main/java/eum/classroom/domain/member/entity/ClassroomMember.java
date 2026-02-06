@@ -19,10 +19,6 @@ public class ClassroomMember {
     @EmbeddedId
     private ClassroomMemberId id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_id")
-    private Classroom classroom;
-
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false)

@@ -1,6 +1,5 @@
 package eum.classroom.domain.member.entity;
 
-import eum.classroom.domain.past.entity.WaitingListId;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -21,6 +20,6 @@ public class WaitingList {
     private WaitingListId id;
 
     @CreationTimestamp
-    @Column(name = "joined_at", nullable = false)
+    @Column(name = "added_at", nullable = false)
     private LocalDateTime addedAt;
 }
