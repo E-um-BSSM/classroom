@@ -8,11 +8,11 @@ import eum.classroom.domain.assignment.application.usecase.DeleteAssignmentUseCa
 import eum.classroom.domain.assignment.application.usecase.GetAssignmentListUseCase;
 import eum.classroom.domain.assignment.application.usecase.UpdateAssignmentUseCase;
 import eum.classroom.global.dto.ApiResponse;
-import eum.classroom.global.util.JwtUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -24,7 +24,6 @@ public class AssignmentController {
     private final DeleteAssignmentUseCase deleteAssignmentUseCase;
     private final GetAssignmentListUseCase getAssignmentListUseCase;
     private final UpdateAssignmentUseCase updateAssignmentUseCase;
-    private final JwtUtil jwtUtil;
 
     @PostMapping("/{classroomId}/assignments")
     public ResponseEntity<ApiResponse<AssignmentCreateResponse>> createAssignment(
@@ -38,11 +37,9 @@ public class AssignmentController {
 
     @GetMapping("/{classroomId}/assignments")
     public ResponseEntity<ApiResponse<AssignmentListResponse>> getAssignmentList(
-            @PathVariable Long classroomId,
-            @RequestHeader("Authorization") String authorizationHeader
+            @PathVariable Long classroomId
     ) {
-        String token = authorizationHeader.substring(7);
-        String userId = jwtUtil.getUserIdFromToken(token);
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         AssignmentListResponse response = getAssignmentListUseCase.getListAssignment(classroomId, userId);
 

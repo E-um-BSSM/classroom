@@ -8,11 +8,11 @@ import eum.classroom.domain.classroom.application.dto.response.ClassroomSearchRe
 import eum.classroom.domain.classroom.application.usecase.*;
 import eum.classroom.global.constclass.ClassroomStatus;
 import eum.classroom.global.dto.ApiResponse;
-import eum.classroom.global.util.JwtUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,15 +27,12 @@ public class ClassroomController {
     private final GetClassroomUseCase getClassroomUseCase;
     private final GetClassroomListUseCase getClassroomListUseCase;
     private final UpdateClassroomUseCase updateClassroomUseCase;
-    private final JwtUtil jwtUtil;
 
     @PostMapping
     public ResponseEntity<ApiResponse<ClassroomCreateResponse>> createClassroom(
-            @RequestBody @Valid ClassroomCreateRequest classroomCreateRequest,
-            @RequestHeader("Authorization") String authorizationHeader
+            @RequestBody @Valid ClassroomCreateRequest classroomCreateRequest
             ) {
-        String token = authorizationHeader.substring(7);
-        String userId = jwtUtil.getUserIdFromToken(token);
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         ClassroomCreateResponse response = createClassroomUseCase.create(classroomCreateRequest, userId);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(response));

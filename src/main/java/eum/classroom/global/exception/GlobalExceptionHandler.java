@@ -31,12 +31,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AssignmentException.class)
     public ResponseEntity<ApiResponse<String>> assignmentHandleException(AssignmentException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Assignment " + e.getMessage()));
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Assignment]  " + e.getMessage()));
     }
 
     @ExceptionHandler(MemberException.class)
     public ResponseEntity<ApiResponse<String>> memberHandleException(MemberException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/member " + e.getMessage()));
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Member]  " + e.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)

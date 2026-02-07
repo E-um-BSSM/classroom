@@ -5,11 +5,11 @@ import eum.classroom.domain.member.application.dto.response.ClassroomJoinRespons
 import eum.classroom.domain.member.application.dto.response.WaitingListResponse;
 import eum.classroom.domain.member.application.usecase.*;
 import eum.classroom.global.dto.ApiResponse;
-import eum.classroom.global.util.JwtUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,15 +23,12 @@ public class MemberController {
     private final GetWaitingListUseCase getWaitingListUseCase;
     private final JoinClassroomUseCase joinClassroomUseCase;
     private final KickMemberUseCase kickMemberUseCase;
-    private final JwtUtil jwtUtil;
 
     @PostMapping("/join")
     public ResponseEntity<ApiResponse<ClassroomJoinResponse>> joinClassroom(
-            @PathVariable Long classroomId,
-            @RequestHeader("Authorization") String authorizationHeader
+            @PathVariable Long classroomId
     ) {
-        String token = authorizationHeader.substring(7);
-        String userId = jwtUtil.getUserIdFromToken(token);
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         ClassroomJoinResponse response = joinClassroomUseCase.join(classroomId, userId);
 
@@ -40,11 +37,9 @@ public class MemberController {
 
     @DeleteMapping("/join")
     public ResponseEntity<Void> cancelJoinClassroom(
-            @PathVariable Long classroomId,
-            @RequestHeader("Authorization") String authorizationHeader
+            @PathVariable Long classroomId
     ) {
-        String token = authorizationHeader.substring(7);
-        String userId = jwtUtil.getUserIdFromToken(token);
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         cancelJoinClassroomUseCase.cancel(classroomId, userId);
 

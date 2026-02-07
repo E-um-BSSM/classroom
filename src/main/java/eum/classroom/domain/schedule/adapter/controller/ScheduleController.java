@@ -8,11 +8,11 @@ import eum.classroom.domain.schedule.application.dto.response.ScheduleListRespon
 import eum.classroom.domain.schedule.application.usecase.*;
 import eum.classroom.domain.schedule.application.dto.response.ScheduleResponse;
 import eum.classroom.global.dto.ApiResponse;
-import eum.classroom.global.util.JwtUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -26,7 +26,6 @@ public class ScheduleController {
     private final GetScheduleUseCase getScheduleUseCase;
     private final GetScheduleListUseCase getScheduleListUseCase;
     private final GetSchedulePossibleUseCase getSchedulePossibleUseCase;
-    private final JwtUtil jwtUtil;
 
     /**
      * Create
@@ -113,17 +112,14 @@ public class ScheduleController {
      * 사용자가 이 스케줄이 가능한지 아닌지 판단
      * @param classroomId
      * @param scheduleId
-     * @param authorizationHeader
      * @return
      */
     @GetMapping("/{scheduleId}/check")
     public ResponseEntity<ApiResponse<ScheduleCheckResponse>> getScheduleUserCheck(
             @PathVariable Long classroomId,
-            @PathVariable Long scheduleId,
-            @RequestHeader("Authorization") String authorizationHeader
+            @PathVariable Long scheduleId
     ) {
-        String token = authorizationHeader.substring(7); // Remove "Bearer " prefix
-        String userId = jwtUtil.getUserIdFromToken(token); // Extract userId
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal(); // Extract userId
 
         ScheduleCheckRequest request = new ScheduleCheckRequest(scheduleId, userId);
         ScheduleCheckResponse response = getSchedulePossibleUseCase.check(request);

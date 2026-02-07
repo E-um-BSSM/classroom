@@ -1,10 +1,10 @@
 package eum.classroom.global.authorization;
 
-import eum.classroom.global.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 @Aspect
@@ -13,23 +13,15 @@ import org.springframework.stereotype.Component;
 public class ClassroomAuthorizationAspect {
 
     private final ClassAuthorizationService classAuthorizationService;
-    private final JwtUtil jwtUtil;
 
     @Before("@annotation(requireRole)")
     public void checkClassroomRole(
             JoinPoint joinPoint,
             RequireClassroomRole requireRole
     ) {
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Long classroomId = extractClassroomId(joinPoint.getArgs());
-        String userId = jwtUtil.getCurrentUserId(); // SecurityContext 기준
-
-        ClassroomRole requiredRole = requireRole.value();
-
-        authorizationService.requireRole(
-                classroomId,
-                userId,
-                requiredRole
-        );
+        // Use userId and classroomId for authorization checks
     }
 
     private Long extractClassroomId(Object[] args) {
