@@ -14,6 +14,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Schedule]  " + e.getMessage()));
     }
 
+    @ExceptionHandler(MemberException.class)
+    public ResponseEntity<ApiResponse<String>> ScheduleHandleException(MemberException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Member]  " + e.getMessage()));
+    }
+
     @ExceptionHandler(SubmissionException.class)
     public ResponseEntity<ApiResponse<String>> SubmissionHandleException(SubmissionException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/submission]  " + e.getMessage()));
