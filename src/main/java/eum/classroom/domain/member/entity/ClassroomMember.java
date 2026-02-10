@@ -1,6 +1,5 @@
 package eum.classroom.domain.member.entity;
 
-import eum.classroom.domain.classroom.entity.Classroom;
 import eum.classroom.global.constclass.ClassroomRole;
 import jakarta.persistence.*;
 import lombok.*;
@@ -18,10 +17,6 @@ public class ClassroomMember {
 
     @EmbeddedId
     private ClassroomMemberId id;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_id")
-    private Classroom classroom;
 
     @Enumerated(EnumType.STRING)
     @Builder.Default

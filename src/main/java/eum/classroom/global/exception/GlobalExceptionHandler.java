@@ -10,13 +10,33 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ScheduleException.class)
-    public ResponseEntity<ApiResponse<String>> ScheduleHandleException(ScheduleException e) {
+    public ResponseEntity<ApiResponse<String>> scheduleHandleException(ScheduleException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Schedule]  " + e.getMessage()));
     }
 
+    @ExceptionHandler(MemberException.class)
+    public ResponseEntity<ApiResponse<String>> memberHandleException(MemberException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Member]  " + e.getMessage()));
+    }
+
     @ExceptionHandler(SubmissionException.class)
-    public ResponseEntity<ApiResponse<String>> SubmissionHandleException(SubmissionException e) {
+    public ResponseEntity<ApiResponse<String>> submissionHandleException(SubmissionException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/submission]  " + e.getMessage()));
+    }
+
+    @ExceptionHandler(AssignmentException.class)
+    public ResponseEntity<ApiResponse<String>> assignmentHandleException(AssignmentException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Classroom/Assignment]  " + e.getMessage()));
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ApiResponse<String>> unauthorizedHandleException(UnauthorizedException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Security/UnauthorizedException]  " + e.getMessage()));
+    }
+
+    @ExceptionHandler(SecurityException.class)
+    public ResponseEntity<ApiResponse<String>> securityHandleException(SecurityException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Security/?]  " + e.getMessage()));
     }
 
     @ExceptionHandler(ClassroomException.class)

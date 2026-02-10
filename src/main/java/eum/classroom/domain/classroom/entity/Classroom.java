@@ -1,5 +1,6 @@
 package eum.classroom.domain.classroom.entity;
 
+import eum.classroom.domain.member.entity.ClassroomMember;
 import eum.classroom.global.constclass.AccessScope;
 import eum.classroom.global.constclass.ClassroomStatus;
 import jakarta.persistence.*;
@@ -27,7 +28,7 @@ public class Classroom {
     @Column(nullable = false)
     private String description; // 클래스 부가설명
 
-    @Column(name = "class_code")
+    @Column(name = "classroom_code")
     private String classroomCode; // 클래스 초대코드 (만료 있음!)
 
     @Builder.Default
@@ -52,17 +53,20 @@ public class Classroom {
     private LocalDateTime createdAt; // 클래스 생성 시간
 
     @Builder.Default
-    @OneToMany(mappedBy = "classRoom", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ClassroomTag> classroomTags = new ArrayList<>(); // 클래스 태그와의 매핑
-
-    @Builder.Default
-    @OneToMany(mappedBy = "classRoom", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true) // No mappedBy
+    @JoinColumn(name = "classroom_id", referencedColumnName = "id") // The foreign key in ClassroomMember points to Classroom's ID
     private List<ClassroomMember> classroomMembers = new ArrayList<>(); // 클래스 맴버와의 매핑
 
-    public void update(String title, String description, Long difficulty, ClassroomStatus status) {
+    @Builder.Default
+    @OneToMany(mappedBy = "classroom", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ClassroomTag> classroomTags = new ArrayList<>(); // 클래스 태그와의 매핑
+
+
+    public void update(String title, String description, Long difficulty, AccessScope accessScope, ClassroomStatus status) {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
-        this.classStatus = status;
+        this.accessScope = accessScope;
+        this.classroomStatus = status;
     }
 }

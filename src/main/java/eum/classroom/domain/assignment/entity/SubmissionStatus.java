@@ -1,7 +1,9 @@
 package eum.classroom.domain.assignment.entity;
 
+
 public enum SubmissionStatus {
     SUBMITTED,
     LATE,
-    GRADED
+    GRADED,
+    NOT_SUBMITTED;
 }
