@@ -19,7 +19,7 @@ public class GetWaitingListUseCase {
 
     @Transactional(readOnly = true)
     public WaitingListResponse getWaitingList(Long classroomId) {
-        List<WaitingList> waitings = waitingListRepository.findAllByClassroomId(classroomId);
+        List<WaitingList> waitings = waitingListRepository.findAllByIdClassroomId(classroomId);
         List<WaitingSearchResponse> waitingList = waitings.stream().map(WaitingSearchResponse::from).toList();
         WaitingListResponse waitingListResponse = new WaitingListResponse(waitingList);
 

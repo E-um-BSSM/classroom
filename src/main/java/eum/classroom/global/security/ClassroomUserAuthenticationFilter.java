@@ -33,13 +33,11 @@ public class ClassroomUserAuthenticationFilter extends OncePerRequestFilter {
             try {
                 if (jwtUtil.validateToken(token) && SecurityContextHolder.getContext().getAuthentication() == null) {
                     String userId = jwtUtil.getUserIdFromToken(token);
-                    // No roles assigned here, as roles are managed elsewhere in the system (system_role, classroom_role)
                     Authentication auth = new UsernamePasswordAuthenticationToken(userId, null, Collections.emptyList());
                     ((UsernamePasswordAuthenticationToken) auth).setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(auth);
                 }
             } catch (JwtException | IllegalArgumentException e) {
-                // Token validation failed, clear security context and proceed with filter chain
                 SecurityContextHolder.clearContext();
             }
         }

@@ -10,5 +10,5 @@ import java.util.List;
 
 @Repository
 public interface WaitingListRepository extends JpaRepository<WaitingList, WaitingListId>, JpaSpecificationExecutor<WaitingList> {
-    List<WaitingList> findAllByClassroomId(Long classroomId);
+    List<WaitingList> findAllByIdClassroomId(Long classroomId);
 }

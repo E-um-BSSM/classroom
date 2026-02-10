@@ -1,6 +1,6 @@
 package eum.classroom.global.config;
 
-import eum.classroom.domain.past.application.exception.UnauthorizedException;
+import eum.classroom.global.exception.UnauthorizedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;

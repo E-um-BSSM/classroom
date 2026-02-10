@@ -1,6 +1,5 @@
 package eum.classroom.domain.member.entity;
 
-import eum.classroom.domain.classroom.entity.Classroom;
 import eum.classroom.global.constclass.ClassroomRole;
 import jakarta.persistence.*;
 import lombok.*;
