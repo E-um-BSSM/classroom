@@ -69,4 +69,8 @@ public class Classroom {
         this.accessScope = accessScope;
         this.classroomStatus = status;
     }
+
+    public void updateClassroomCode(String code) {
+        this.classroomCode = code;
+    }
 }
