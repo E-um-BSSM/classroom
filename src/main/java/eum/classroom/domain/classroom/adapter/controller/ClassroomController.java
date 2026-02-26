@@ -27,6 +27,8 @@ public class ClassroomController {
     private final GetClassroomUseCase getClassroomUseCase;
     private final GetClassroomListUseCase getClassroomListUseCase;
     private final UpdateClassroomUseCase updateClassroomUseCase;
+    private final CreateClassroomCodeUseCase createClassroomCodeUseCase;
+    private final GetClassroomCodeUseCase getClassroomCodeUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<ClassroomCreateResponse>> createClassroom(
@@ -73,5 +75,23 @@ public class ClassroomController {
         deleteClassroomUseCase.delete(classroomId);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{classroomId}/invite")
+    public ResponseEntity<Void> createClassroomCode(
+            @PathVariable Long classroomId
+    ) {
+        createClassroomCodeUseCase.createClassroomCode(classroomId);
+
+        return  ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{classroomId}/invite")
+    public ResponseEntity<ApiResponse<String>> getClassroomCode(
+            @PathVariable Long classroomId
+    ) {
+        String response = getClassroomCodeUseCase.getClassroomCode(classroomId);
+
+        return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }
