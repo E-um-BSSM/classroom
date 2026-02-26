@@ -2,6 +2,7 @@ package eum.classroom.domain.classroom.adapter.controller;
 
 import eum.classroom.domain.classroom.application.dto.request.ClassroomCreateRequest;
 import eum.classroom.domain.classroom.application.dto.request.ClassroomSearchRequest;
+import eum.classroom.domain.classroom.application.dto.response.ClassroomCodeResponse;
 import eum.classroom.domain.classroom.application.dto.response.ClassroomCreateResponse;
 import eum.classroom.domain.classroom.application.dto.response.ClassroomListResponse;
 import eum.classroom.domain.classroom.application.dto.response.ClassroomSearchResponse;
@@ -87,10 +88,10 @@ public class ClassroomController {
     }
 
     @GetMapping("/{classroomId}/invite")
-    public ResponseEntity<ApiResponse<String>> getClassroomCode(
+    public ResponseEntity<ApiResponse<ClassroomCodeResponse>> getClassroomCode(
             @PathVariable Long classroomId
     ) {
-        String response = getClassroomCodeUseCase.getClassroomCode(classroomId);
+        ClassroomCodeResponse response = getClassroomCodeUseCase.getClassroomCode(classroomId);
 
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
