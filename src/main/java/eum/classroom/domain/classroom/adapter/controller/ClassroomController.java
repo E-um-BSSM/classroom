@@ -51,7 +51,7 @@ public class ClassroomController {
 
     @GetMapping("/search")
     public ResponseEntity<ApiResponse<ClassroomListResponse>> getClassroomList(
-            @RequestParam ClassroomSearchRequest searchRequest
+            ClassroomSearchRequest searchRequest
     ) {
         ClassroomListResponse response = getClassroomListUseCase.getList(searchRequest);
 
