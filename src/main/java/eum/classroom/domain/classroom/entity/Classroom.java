@@ -54,7 +54,7 @@ public class Classroom {
 
     @Builder.Default
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true) // No mappedBy
-    @JoinColumn(name = "classroom_id", referencedColumnName = "id") // The foreign key in ClassroomMember points to Classroom's ID
+    @JoinColumn(name = "classroom_id", referencedColumnName = "id", insertable = false, updatable = false) // The foreign key in ClassroomMember points to Classroom's ID
     private List<ClassroomMember> classroomMembers = new ArrayList<>(); // 클래스 맴버와의 매핑
 
     @Builder.Default
