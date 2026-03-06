@@ -54,7 +54,9 @@ public class ClassroomController {
     public ResponseEntity<ApiResponse<ClassroomListResponse>> getClassroomList(
             ClassroomSearchRequest searchRequest
     ) {
-        ClassroomListResponse response = getClassroomListUseCase.getList(searchRequest);
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        ClassroomListResponse response = getClassroomListUseCase.getList(searchRequest, userId);
 
         return ResponseEntity.ok(ApiResponse.ok(response));
     }

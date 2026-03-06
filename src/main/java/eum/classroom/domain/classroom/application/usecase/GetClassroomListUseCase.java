@@ -21,8 +21,8 @@ public class GetClassroomListUseCase {
     private final ClassroomRepository classroomRepository;
 
     @Transactional(readOnly = true)
-    public ClassroomListResponse getList(ClassroomSearchRequest request) {
-        Specification<Classroom> spec = ClassroomSpecification.searchWith(request);
+    public ClassroomListResponse getList(ClassroomSearchRequest request, String currentUserId) {
+        Specification<Classroom> spec = ClassroomSpecification.searchWith(request, currentUserId);
 
         List<Classroom> classrooms = classroomRepository.findAll(spec);
 
