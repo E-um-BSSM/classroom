@@ -27,14 +27,14 @@ public class ClassroomSpecification {
             }
 
             if (!CollectionUtils.isEmpty(request.tags())) {
-                Join<Classroom, ClassroomTag> join = root.join("tags", JoinType.INNER);
+                Join<Classroom, ClassroomTag> join = root.join("classroomTags", JoinType.INNER);
                 predicates.add(join.get("content").in(request.tags()));
                 query.distinct(true);
             }
 
             if (Boolean.TRUE.equals(request.isMyClasses()) && currentUserId != null) {
                 Join<Classroom, ClassroomMember> join = root.join("classroomMembers", JoinType.INNER);
-                predicates.add(builder.equal(join.get("memberId"), currentUserId));
+                predicates.add(builder.equal(join.get("id").get("userId"), currentUserId));
                 query.distinct(true);
             }
 
