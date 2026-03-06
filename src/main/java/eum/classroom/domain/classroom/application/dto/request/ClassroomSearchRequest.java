@@ -1,7 +1,7 @@
 package eum.classroom.domain.classroom.application.dto.request;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import eum.classroom.global.constclass.ClassroomStatus;
+import org.springframework.web.bind.annotation.BindParam;
 
 import java.util.List;
 
@@ -12,7 +12,7 @@ public record ClassroomSearchRequest(
 
         ClassroomStatus status,
 
-        @JsonProperty("is_my_classes")
+        @BindParam("is_my_classes")
         Boolean isMyClasses
 ) {
 }
