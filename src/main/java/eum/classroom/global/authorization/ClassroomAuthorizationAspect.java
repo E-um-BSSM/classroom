@@ -1,5 +1,7 @@
 package eum.classroom.global.authorization;
 
+import eum.classroom.global.constclass.ClassroomRole;
+import eum.classroom.global.exception.UnauthorizedException;
 import lombok.RequiredArgsConstructor;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
@@ -21,7 +23,15 @@ public class ClassroomAuthorizationAspect {
     ) {
         String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Long classroomId = extractClassroomId(joinPoint.getArgs());
-        // Use userId and classroomId for authorization checks
+
+        ClassroomRole actualRole = classAuthorizationService.getRole(classroomId, userId);
+        ClassroomRole requiredRole = requireRole.value();
+
+        if (actualRole != requiredRole) {
+            throw new UnauthorizedException(
+                    "Required role: " + requiredRole + ", but user has: " + actualRole
+            );
+        }
     }
 
     private Long extractClassroomId(Object[] args) {
@@ -30,6 +40,6 @@ public class ClassroomAuthorizationAspect {
                 return (Long) arg;
             }
         }
-        throw new IllegalArgumentException("classroomId not found");
+        throw new IllegalArgumentException("classroomId not found in method arguments");
     }
 }

@@ -1,5 +1,7 @@
 package eum.classroom.global.exception;
 
+import eum.classroom.domain.announcement.application.exception.AnnouncementNotFoundException;
+import eum.classroom.domain.assignment.application.exception.SubmissionNotFoundException;
 import eum.classroom.global.dto.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,12 +33,22 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<ApiResponse<String>> unauthorizedHandleException(UnauthorizedException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Security/UnauthorizedException]  " + e.getMessage()));
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ApiResponse.fail(e.getMessage()));
     }
 
     @ExceptionHandler(SecurityException.class)
     public ResponseEntity<ApiResponse<String>> securityHandleException(SecurityException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.fail("[ERROR: Security/?]  " + e.getMessage()));
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ApiResponse.fail(e.getMessage()));
+    }
+
+    @ExceptionHandler(AnnouncementNotFoundException.class)
+    public ResponseEntity<ApiResponse<String>> announcementNotFoundHandleException(AnnouncementNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.fail(e.getMessage()));
+    }
+
+    @ExceptionHandler(SubmissionNotFoundException.class)
+    public ResponseEntity<ApiResponse<String>> submissionNotFoundHandleException(SubmissionNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.fail(e.getMessage()));
     }
 
     @ExceptionHandler(ClassroomException.class)

@@ -12,4 +12,6 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
     Boolean existsByAssignmentIdAndUserId(Long assignmentId, String userId);
 
     Optional<Submission> findByAssignmentIdAndUserId(Long assignmentId, String userId);
+
+    java.util.List<Submission> findByAssignmentId(Long assignmentId);
 }

@@ -46,4 +46,11 @@ public class Submission {
     @Column(nullable = false)
     @Builder.Default
     private SubmissionStatus status =  SubmissionStatus.SUBMITTED;
+
+    public void applyFeedback(String feedback, Integer score) {
+        this.feedback = feedback;
+        this.score = score;
+        this.gradedAt = LocalDateTime.now();
+        this.status = SubmissionStatus.GRADED;
+    }
 }

@@ -7,6 +7,8 @@ import eum.classroom.domain.schedule.application.dto.response.ScheduleCreateResp
 import eum.classroom.domain.schedule.application.dto.response.ScheduleListResponse;
 import eum.classroom.domain.schedule.application.usecase.*;
 import eum.classroom.domain.schedule.application.dto.response.ScheduleResponse;
+import eum.classroom.global.authorization.RequireClassroomRole;
+import eum.classroom.global.constclass.ClassroomRole;
 import eum.classroom.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +37,7 @@ public class ScheduleController {
      * @return
      */
     @PostMapping
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<ApiResponse<ScheduleCreateResponse>> createSchedule(
             @PathVariable Long classroomId,
             @RequestBody @Valid ScheduleRequest scheduleRequest
@@ -82,6 +85,7 @@ public class ScheduleController {
      * @return
      */
     @PatchMapping("/{scheduleId}")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> updateSchedule(
             @PathVariable Long classroomId,
             @PathVariable Long scheduleId,
@@ -99,6 +103,7 @@ public class ScheduleController {
      * @return
      */
     @DeleteMapping("/{scheduleId}")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> deleteSchedule(
             @PathVariable Long classroomId,
             @PathVariable Long scheduleId

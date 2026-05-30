@@ -7,6 +7,8 @@ import eum.classroom.domain.classroom.application.dto.response.ClassroomCreateRe
 import eum.classroom.domain.classroom.application.dto.response.ClassroomListResponse;
 import eum.classroom.domain.classroom.application.dto.response.ClassroomSearchResponse;
 import eum.classroom.domain.classroom.application.usecase.*;
+import eum.classroom.global.authorization.RequireClassroomRole;
+import eum.classroom.global.constclass.ClassroomRole;
 import eum.classroom.global.constclass.ClassroomStatus;
 import eum.classroom.global.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -60,6 +62,7 @@ public class ClassroomController {
     }
 
     @PatchMapping("/{classroomId}")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> updateClassroom(
             @PathVariable Long classroomId,
             @RequestBody @Valid ClassroomCreateRequest classroomCreateRequest
@@ -70,6 +73,7 @@ public class ClassroomController {
     }
 
     @DeleteMapping("/{classroomId}")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> deleteClassroom(
             @PathVariable Long classroomId
     ) {
@@ -79,6 +83,7 @@ public class ClassroomController {
     }
 
     @PostMapping("/{classroomId}/invite")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> createClassroomCode(
             @PathVariable Long classroomId
     ) {
@@ -88,6 +93,7 @@ public class ClassroomController {
     }
 
     @GetMapping("/{classroomId}/invite")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<ApiResponse<ClassroomCodeResponse>> getClassroomCode(
             @PathVariable Long classroomId
     ) {

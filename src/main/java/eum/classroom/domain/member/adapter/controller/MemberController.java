@@ -4,6 +4,8 @@ import eum.classroom.domain.member.application.dto.request.MemberRequest;
 import eum.classroom.domain.member.application.dto.response.ClassroomJoinResponse;
 import eum.classroom.domain.member.application.dto.response.WaitingListResponse;
 import eum.classroom.domain.member.application.usecase.*;
+import eum.classroom.global.authorization.RequireClassroomRole;
+import eum.classroom.global.constclass.ClassroomRole;
 import eum.classroom.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -47,6 +49,7 @@ public class MemberController {
     }
 
     @GetMapping("/waiting")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<ApiResponse<WaitingListResponse>> getWaitingList(
             @PathVariable Long classroomId
     ) {
@@ -56,6 +59,7 @@ public class MemberController {
     }
 
     @PatchMapping("/accept")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> acceptMember(
             @PathVariable Long classroomId,
             @RequestBody @Valid MemberRequest memberRequest
@@ -66,6 +70,7 @@ public class MemberController {
     }
 
     @DeleteMapping("/disagree")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> disagreeMember(
             @PathVariable Long classroomId,
             @RequestBody @Valid MemberRequest memberRequest
@@ -76,6 +81,7 @@ public class MemberController {
     }
 
     @DeleteMapping("/members")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<Void> kickMember(
             @PathVariable Long classroomId,
             @RequestBody @Valid MemberRequest memberRequest

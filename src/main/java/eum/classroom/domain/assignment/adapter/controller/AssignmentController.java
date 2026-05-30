@@ -7,6 +7,8 @@ import eum.classroom.domain.assignment.application.usecase.CreateAssignmentUseCa
 import eum.classroom.domain.assignment.application.usecase.DeleteAssignmentUseCase;
 import eum.classroom.domain.assignment.application.usecase.GetAssignmentListUseCase;
 import eum.classroom.domain.assignment.application.usecase.UpdateAssignmentUseCase;
+import eum.classroom.global.authorization.RequireClassroomRole;
+import eum.classroom.global.constclass.ClassroomRole;
 import eum.classroom.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +28,7 @@ public class AssignmentController {
     private final UpdateAssignmentUseCase updateAssignmentUseCase;
 
     @PostMapping("/{classroomId}/assignments")
+    @RequireClassroomRole(ClassroomRole.MENTOR)
     public ResponseEntity<ApiResponse<AssignmentCreateResponse>> createAssignment(
             @PathVariable Long classroomId,
             @RequestBody @Valid AssignmentCreateRequest assignmentCreateRequest
