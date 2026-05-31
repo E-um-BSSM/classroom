@@ -15,7 +15,7 @@ public class ClassroomTag {
     private Long id; // 클래스 태그의 고유 아이디
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_id")
+    @JoinColumn(name = "classroom_id")
     private Classroom classroom; // 참조 클래스
 
     @Column(nullable = false)
