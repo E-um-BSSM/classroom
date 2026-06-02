@@ -54,8 +54,8 @@ public class AssignmentController {
             @PathVariable Long assignmentId,
             @RequestBody @Valid AssignmentCreateRequest assignmentCreateRequest
     ) {
-        updateAssignmentUseCase.updateAssignment(assignmentCreateRequest, assignmentId);
-
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        updateAssignmentUseCase.updateAssignment(assignmentCreateRequest, assignmentId, userId);
         return ResponseEntity.noContent().build();
     }
 
@@ -63,8 +63,8 @@ public class AssignmentController {
     public ResponseEntity<Void> deleteAssignment(
             @PathVariable Long assignmentId
     ) {
-        deleteAssignmentUseCase.deleteAssignment(assignmentId);
-
+        String userId = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        deleteAssignmentUseCase.deleteAssignment(assignmentId, userId);
         return ResponseEntity.noContent().build();
     }
 }
